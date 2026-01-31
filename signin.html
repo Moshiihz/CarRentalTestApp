@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luxe Rentals | Sign In</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+:root {
+  --primary-dark: #0a0e27;
+  --primary-blue: #1e3a8a;
+  --accent-gold: #ffb800;
+  --text-light: rgba(255,255,255,0.8);
+}
+
+body {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at 30% 50%, rgba(255,184,0,0.08) 0%, transparent 50%),
+              radial-gradient(circle at 70% 50%, rgba(30, 58, 138, 0.1) 0%, transparent 50%);
+  animation: rotate 20s linear infinite;
+  z-index: 0;
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.shape {
+  position: fixed;
+  border-radius: 50%;
+  opacity: 0;
+  z-index: 0;
+  filter: blur(60px);
+  animation: fadeFloat 8s ease-in-out infinite;
+}
+
+.shape1 {
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 184, 0, 0.15);
+  top: 10%;
+  right: 10%;
+  animation-delay: 0s;
+}
+
+.shape2 {
+  width: 300px;
+  height: 300px;
+  background: rgba(30, 58, 138, 0.2);
+  bottom: 15%;
+  left: 15%;
+  animation-delay: 4s;
+}
+
+@keyframes fadeFloat {
+  0%, 100% { 
+    opacity: 0;
+    transform: translate(0, 0) scale(1);
+  }
+  50% { 
+    opacity: 1;
+    transform: translate(30px, -30px) scale(1.1);
+  }
+}
+
+.auth-container {
+  display: flex;
+  max-width: 1100px;
+  width: 100%;
+  margin: 40px 20px;
+  position: relative;
+  z-index: 1;
+  animation: slideIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.info-panel {
+  flex: 1;
+  background: linear-gradient(135deg, rgba(255, 184, 0, 0.12), rgba(255, 215, 0, 0.08));
+  backdrop-filter: blur(30px);
+  padding: 60px 50px;
+  border-radius: 30px 0 0 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border: 1px solid rgba(255, 184, 0, 0.2);
+  border-right: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-panel::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 184, 0, 0.1) 0%, transparent 70%);
+  animation: rotatePanel 25s linear infinite;
+}
+
+@keyframes rotatePanel {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.info-panel .logo-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.info-panel .logo {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, var(--accent-gold), #ffd700);
+  color: var(--primary-dark);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 8px 30px rgba(255, 184, 0, 0.4);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.info-panel .logo-section:hover .logo {
+  transform: rotate(10deg) scale(1.1);
+  box-shadow: 0 12px 40px rgba(255, 184, 0, 0.6);
+}
+
+.info-panel .brand-name {
+  font-weight: 900;
+  letter-spacing: 2px;
+  font-size: 18px;
+}
+
+.info-panel h1 {
+  font-size: 42px;
+  font-weight: 900;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  background: linear-gradient(135deg, #ffffff, var(--accent-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  z-index: 1;
+}
+
+.info-panel p {
+  font-size: 16px;
+  color: var(--text-light);
+  line-height: 1.8;
+  margin-bottom: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.info-features {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.info-feature {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  padding: 8px 0;
+}
+
+.info-feature::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--accent-gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(255, 184, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.info-feature:hover {
+  transform: translateX(8px);
+  color: var(--accent-gold);
+}
+
+.info-feature:hover::before {
+  transform: scale(1.3);
+  box-shadow: 0 0 20px rgba(255, 184, 0, 0.8);
+}
+
+.form-panel {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(40px);
+  padding: 60px 50px;
+  border-radius: 0 30px 30px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: none;
+  box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+}
+
+.form-header {
+  margin-bottom: 40px;
+}
+
+.form-header h2 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #ffffff, var(--accent-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.form-header p {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+#message {
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  display: none;
+  animation: slideDown 0.3s ease;
+}
+
+#message.success {
+  background: rgba(34, 197, 94, 0.2);
+  border: 2px solid rgba(34, 197, 94, 0.5);
+  color: #22c55e;
+}
+
+#message.error {
+  background: rgba(239, 68, 68, 0.2);
+  border: 2px solid rgba(239, 68, 68, 0.5);
+  color: #ef4444;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.input-group {
+  margin-bottom: 24px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--text-light);
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding: 18px 20px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.input-wrapper input:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 4px rgba(255, 184, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.input-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 18px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.toggle-password:hover {
+  color: var(--accent-gold);
+  background: rgba(255, 184, 0, 0.1);
+}
+
+.forgot-password {
+  display: block;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-light);
+  text-decoration: none;
+  margin-top: 12px;
+  transition: all 0.3s ease;
+}
+
+.forgot-password:hover {
+  color: var(--accent-gold);
+  transform: translateX(-4px);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(135deg, var(--accent-gold), #ffd700);
+  color: var(--primary-dark);
+  border: none;
+  border-radius: 14px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 32px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 10px 30px rgba(255, 184, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s;
+}
+
+.submit-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 50px rgba(255, 184, 0, 0.6);
+}
+
+.submit-btn:active {
+  transform: translateY(-1px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 32px 0;
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+}
+
+.bottom-text {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-light);
+  margin-top: 24px;
+}
+
+.bottom-text a {
+  color: var(--accent-gold);
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.bottom-text a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent-gold);
+  transition: width 0.3s;
+}
+
+.bottom-text a:hover::after {
+  width: 100%;
+}
+
+.bottom-text a:hover {
+  letter-spacing: 1px;
+}
+
+@media (max-width: 968px) {
+  .auth-container {
+    flex-direction: column;
+  }
+
+  .info-panel {
+    border-radius: 30px 30px 0 0;
+    border-right: 1px solid rgba(255, 184, 0, 0.2);
+    border-bottom: none;
+  }
+
+  .form-panel {
+    border-radius: 0 0 30px 30px;
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .info-panel h1 {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 576px) {
+  .info-panel,
+  .form-panel {
+    padding: 40px 30px;
+  }
+
+  .form-header h2 {
+    font-size: 26px;
+  }
+}
+  </style>
+</head>
+<body>
+
+<div class="shape shape1"></div>
+<div class="shape shape2"></div>
+
+<div class="auth-container">
+  <div class="info-panel">
+    <div class="logo-section">
+      <div class="logo">★</div>
+      <span class="brand-name">LUXE RENTALS</span>
+    </div>
+    
+    <h1>Welcome Back to Luxury</h1>
+    <p>Sign in to access your premium car rental account and continue your journey with us.</p>
+    
+    <div class="info-features">
+      <div class="info-feature">Access 500+ luxury vehicles</div>
+      <div class="info-feature">Instant booking confirmation</div>
+      <div class="info-feature">Secure & encrypted transactions</div>
+    </div>
+  </div>
+
+  <div class="form-panel">
+    <div class="form-header">
+      <h2>Sign In</h2>
+      <p>Enter your credentials to continue</p>
+    </div>
+
+    <div id="message"></div>
+
+    <form id="loginForm">
+      <div class="input-group">
+        <label>EMAIL ADDRESS</label>
+        <div class="input-wrapper">
+          <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>PASSWORD</label>
+        <div class="input-wrapper">
+          <input type="password" id="password" name="password" placeholder="Enter your password" required>
+          <span class="toggle-password" onclick="togglePassword()">SHOW</span>
+        </div>
+        <a href="#" class="forgot-password">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">SIGN IN</button>
+
+      <div class="divider">OR</div>
+
+      <div class="bottom-text">
+        Don't have an account? <a href="signup.html">Create one now</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+function togglePassword() {
+  const passwordInput = document.getElementById('password');
+  const toggleButton = document.querySelector('.toggle-password');
+  
+  if (passwordInput.type === 'password') {
+    passwordInput.type = 'text';
+    toggleButton.textContent = 'HIDE';
+  } else {
+    passwordInput.type = 'password';
+    toggleButton.textContent = 'SHOW';
+  }
+}
+
+function showMessage(message, type) {
+  const messageDiv = document.getElementById('message');
+  messageDiv.textContent = message;
+  messageDiv.className = type;
+  messageDiv.style.display = 'block';
+  
+  if (type === 'success') {
+    setTimeout(() => {
+      messageDiv.style.display = 'none';
+    }, 5000);
+  }
+}
+
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  const submitBtn = document.getElementById('submitBtn');
+  const originalText = submitBtn.textContent;
+  
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'SIGNING IN...';
+  
+  const formData = {
+    email: document.getElementById('email').value,
+    password: document.getElementById('password').value
+  };
+  
+  try {
+    const response = await fetch('login.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(formData)
+    });
+    
+    const data = await response.json();
+    
+    if (data.success) {
+      showMessage(data.message, 'success');
+      setTimeout(() => {
+        window.location.href = 'home.html';
+      }, 1000);
+    } else {
+      showMessage(data.message, 'error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  } catch (error) {
+    showMessage('Connection error. Please try again.', 'error');
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+});
+</script>
+
+</body>
+</html>
